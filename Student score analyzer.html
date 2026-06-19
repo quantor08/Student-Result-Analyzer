@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Result Analyzer</title>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background:#f4f4f4;
+        margin:20px;
+    }
+
+    .container{
+        width:700px;
+        margin:auto;
+        background:#fff;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 10px gray;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        box-sizing:border-box;
+    }
+
+    button{
+        padding:10px 20px;
+        background:green;
+        color:white;
+        border:none;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:darkgreen;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+    }
+
+    table,th,td{
+        border:1px solid black;
+    }
+
+    th{
+        background:#333;
+        color:white;
+    }
+
+    th,td{
+        padding:10px;
+        text-align:center;
+    }
+
+    #result{
+        margin-top:20px;
+        font-size:18px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Result Analyzer</h2>
+
+<input type="text" id="studentName" placeholder="Student Name">
+
+<input type="number" id="score1" placeholder="Subject 1 Score">
+<input type="number" id="score2" placeholder="Subject 2 Score">
+<input type="number" id="score3" placeholder="Subject 3 Score">
+<input type="number" id="score4" placeholder="Subject 4 Score">
+<input type="number" id="score5" placeholder="Subject 5 Score">
+
+<button onclick="analyzeResult()">Analyze Result</button>
+
+<div id="result"></div>
+
+<h3>Student Records</h3>
+
+<table>
+<thead>
+<tr>
+<th>Student Name</th>
+<th>Total Score</th>
+<th>Average Score</th>
+<th>Grade</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+<h3 id="studentCount">Total Students: 0</h3>
+
+</div>
+
+<script>
+
+// Array to store students
+let students = [];
+
+// Function to calculate grade
+function calculateGrade(average){
+
+    if(average >= 70){
+        return "A";
+    }
+    else if(average >= 60){
+        return "B";
+    }
+    else if(average >= 50){
+        return "C";
+    }
+    else if(average >= 40){
+        return "D";
+    }
+    else{
+        return "F";
+    }
+
+}
+
+// Function to determine pass/fail
+function getStatus(average){
+
+    if(average >= 50){
+        return "Pass";
+    }
+    else{
+        return "Fail";
+    }
+
+}
+
+// Function to display records
+function displayStudents(){
+
+    let table = "";
+
+    for(let i=0; i<students.length; i++){
+
+        table += `
+        <tr>
+            <td>${students[i].name}</td>
+            <td>${students[i].total}</td>
+            <td>${students[i].average.toFixed(2)}</td>
+            <td>${students[i].grade}</td>
+            <td>${students[i].status}</td>
+        </tr>
+        `;
+
+    }
+
+    document.getElementById("tableBody").innerHTML = table;
+
+    document.getElementById("studentCount").innerText =
+    "Total Students: " + students.length;
+
+}
+
+// Main function
+function analyzeResult(){
+
+    let studentName = document.getElementById("studentName").value;
+
+    let score1 = Number(document.getElementById("score1").value);
+    let score2 = Number(document.getElementById("score2").value);
+    let score3 = Number(document.getElementById("score3").value);
+    let score4 = Number(document.getElementById("score4").value);
+    let score5 = Number(document.getElementById("score5").value);
+
+    let total = score1 + score2 + score3 + score4 + score5;
+
+    let average = total / 5;
+
+    let grade = calculateGrade(average);
+
+    let status = getStatus(average);
+
+    // Alert message
+    alert("Result analyzed successfully!");
+
+    document.getElementById("result").innerHTML = `
+    <h3>Analysis</h3>
+
+    <p><strong>Student Name:</strong> ${studentName.toUpperCase()}</p>
+
+    <p><strong>Total Score:</strong> ${total}</p>
+
+    <p><strong>Average Score:</strong> ${average.toFixed(2)}</p>
+
+    <p><strong>Grade:</strong> ${grade}</p>
+
+    <p><strong>Status:</strong> ${status}</p>
+
+    <p><strong>Data Type of Name:</strong> ${typeof studentName}</p>
+
+    <p><strong>Data Type of Average:</strong> ${typeof average}</p>
+    `;
+
+    // Store record using push()
+    students.push({
+        name: studentName.toUpperCase(),
+        total: total,
+        average: average,
+        grade: grade,
+        status: status
+    });
+
+    displayStudents();
+
+}
+
+</script>
+
+</body>
+</html>
